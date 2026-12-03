@@ -1,0 +1,23 @@
+name: Publish verified platform update
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['release/atlas-release.json']
+permissions:
+  contents: write
+concurrency:
+  group: platform-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate program-only assets
+        run: python3 release/prepare_assets.py
+      - name: Publish checked release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 release/publish_assets.py
