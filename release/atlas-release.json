@@ -1,23 +1,35 @@
 {
   "format": "atlas-release-v1",
-  "version": "1.10.36",
+  "version": "1.10.38",
   "notes": [
-    "Windows更新检查及下载采用原生证书验证，保留域名限制及大小和SHA-256校验",
-    "附带证书验证依赖及许可，不需要额外安装pip模块",
-    "适用于1.10.27和1.10.35原程序基线；其他版本尚无可直接安装包。"
+    "模块用途识别增加页面位置及多主题容器约束，减少首屏与新闻列表误判",
+    "识别规则更新后自动刷新派生筛选索引；保留案例、历史和人工标注",
+    "后台刷新完成后自动更新列表，保持筛选、批量选择与滚动位置"
   ],
   "packages": [
     {
-      "base_version": "1.10.35",
-      "asset": "design-md-1.10.35-to-1.10.36.zip",
-      "sha256": "f3388c94d4d097ee1d00c7f40ce8ce09639e9a248e3538505867b216c25c2d09",
-      "bytes": 22076
+      "base_version": "1.10.27",
+      "asset": "design-md-1.10.27-to-1.10.38.zip",
+      "sha256": "df71846dcae13ec046db6ef904b1665d387cc58cf3050a89c87b4497c99e8f34",
+      "bytes": 406738
     },
     {
-      "base_version": "1.10.27",
-      "asset": "design-md-1.10.27-to-1.10.36.zip",
-      "sha256": "2aa12d76db7f0b852f92454cb193a38fff67cd2e62d20168cebbb955b48ad397",
-      "bytes": 401196
+      "base_version": "1.10.35",
+      "asset": "design-md-1.10.35-to-1.10.38.zip",
+      "sha256": "397aa4fe799d170faf5bb24fa22e4fcd744129f2184337d56bff8c9518683f52",
+      "bytes": 147301
+    },
+    {
+      "base_version": "1.10.36",
+      "asset": "design-md-1.10.36-to-1.10.38.zip",
+      "sha256": "3f636b086d7b251d73d46a244ec438ba20d7ba9d92763a30ab7e727d7a5f9358",
+      "bytes": 125966
+    },
+    {
+      "base_version": "1.10.37",
+      "asset": "design-md-1.10.37-to-1.10.38.zip",
+      "sha256": "490e0d285488721ef524cf2e55586240421866744e9e45b1e48fd0fec88f27ec",
+      "bytes": 113782
     }
   ]
 }
