@@ -1,35 +1,42 @@
 {
   "format": "atlas-release-v1",
-  "version": "1.10.38",
+  "version": "1.10.39",
   "notes": [
-    "模块用途识别增加页面位置及多主题容器约束，减少首屏与新闻列表误判",
-    "识别规则更新后自动刷新派生筛选索引；保留案例、历史和人工标注",
-    "后台刷新完成后自动更新列表，保持筛选、批量选择与滚动位置"
+    "真实动效采集支持同站www规范跳转，并保留逐次网址校验",
+    "优先加载可见目标视频，保持12MB预算；等待原站自动播放就绪",
+    "复跑可触发原站视频原生悬停，不直接强制播放",
+    "遮挡检测检查视口交集和实际可见层，避免未开启抽屉误判；模块视频只在指定范围选取"
   ],
   "packages": [
     {
       "base_version": "1.10.27",
-      "asset": "design-md-1.10.27-to-1.10.38.zip",
-      "sha256": "df71846dcae13ec046db6ef904b1665d387cc58cf3050a89c87b4497c99e8f34",
-      "bytes": 406738
+      "asset": "design-md-1.10.27-to-1.10.39.zip",
+      "sha256": "621b0ccd19dcaaee08d7a709d2c45521f7fdc42b238a810f2b3df500a6418f00",
+      "bytes": 403546
     },
     {
       "base_version": "1.10.35",
-      "asset": "design-md-1.10.35-to-1.10.38.zip",
-      "sha256": "397aa4fe799d170faf5bb24fa22e4fcd744129f2184337d56bff8c9518683f52",
-      "bytes": 147301
+      "asset": "design-md-1.10.35-to-1.10.39.zip",
+      "sha256": "d1e2ff688bc39a007b1f784e8357181c319d61cd1dae9103582c10580aefa9a6",
+      "bytes": 159182
     },
     {
       "base_version": "1.10.36",
-      "asset": "design-md-1.10.36-to-1.10.38.zip",
-      "sha256": "3f636b086d7b251d73d46a244ec438ba20d7ba9d92763a30ab7e727d7a5f9358",
-      "bytes": 125966
+      "asset": "design-md-1.10.36-to-1.10.39.zip",
+      "sha256": "b788f63a8a8a0e3dd8e2cf1e851081988eff4565768f010b3750d6adecf239b6",
+      "bytes": 137852
     },
     {
       "base_version": "1.10.37",
-      "asset": "design-md-1.10.37-to-1.10.38.zip",
-      "sha256": "490e0d285488721ef524cf2e55586240421866744e9e45b1e48fd0fec88f27ec",
-      "bytes": 113782
+      "asset": "design-md-1.10.37-to-1.10.39.zip",
+      "sha256": "09209fd61ce9d42027a353f788de5fc4ea7bbb060098f8ee39a8bbc42f4b686c",
+      "bytes": 125673
+    },
+    {
+      "base_version": "1.10.38",
+      "asset": "design-md-1.10.38-to-1.10.39.zip",
+      "sha256": "3812d1dc81b9eaa557c0f82839fcb554cf30684145eab83981cc7b72782f7ca1",
+      "bytes": 12713
     }
   ]
 }
