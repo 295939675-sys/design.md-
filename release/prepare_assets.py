@@ -27,7 +27,8 @@ def validate(root=ROOT):
             for path,h in m['sha256'].items():
                 assert '\\' not in path and ':' not in path and not PurePosixPath(path).is_absolute()
                 assert all(p not in ('','..','.') for p in path.split('/'))
-                assert path.startswith(('atlas/','scripts/','使用说明/')) or path in ('launch-platform.py','restore-portable.py','package.json','打开 Style Atlas.vbs')
+                assert path.startswith(('atlas/','scripts/')) or path in ('launch-platform.py','restore-portable.py')
+                assert not path.lower().endswith(('.sqlite3','.sqlite','.db','.env','.pem','.pfx','.key','.log'))
                 content=z.read(path);assert hashlib.sha256(content).hexdigest()==h
                 if path.endswith('.py'):compile(content,path,'exec')
             init=z.read('atlas/__init__.py').decode('utf8')
