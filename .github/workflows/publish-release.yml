@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['release/atlas-release.json']
+    paths: ['release/atlas-release.json', 'release/prepare_assets.py', 'release/publish_assets.py', 'release/test_publication_gate.py']
 permissions:
   contents: write
 concurrency:
@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate program-only assets
         run: python3 release/prepare_assets.py
+      - name: Reject private artifacts and unsafe paths
+        run: python3 release/test_publication_gate.py
       - name: Publish checked release
         env:
           GH_TOKEN: ${{ github.token }}

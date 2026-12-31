@@ -28,7 +28,9 @@ def validate(root=ROOT):
                 assert '\\' not in path and ':' not in path and not PurePosixPath(path).is_absolute()
                 assert all(p not in ('','..','.') for p in path.split('/'))
                 assert path.startswith(('atlas/','scripts/')) or path in ('launch-platform.py','restore-portable.py')
-                assert not path.lower().endswith(('.sqlite3','.sqlite','.db','.env','.pem','.pfx','.key','.log'))
+                assert not path.lower().endswith(('.sqlite3','.sqlite','.db','.env','.pem','.pfx','.key','.log','.doc','.pdf','.xlsx','.xls','.csv'))
+                assert not path.lower().endswith('.docx') or path=='atlas/templates/homepage-candidate-template.docx'
+                assert PurePosixPath(path).as_posix()==path
                 content=z.read(path);assert hashlib.sha256(content).hexdigest()==h
                 if path.endswith('.py'):compile(content,path,'exec')
             init=z.read('atlas/__init__.py').decode('utf8')
