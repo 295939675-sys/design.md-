@@ -1,90 +1,98 @@
 {
   "format": "atlas-release-v1",
-  "version": "1.10.78",
+  "version": "1.10.79",
   "notes": [
-    "模块列表与案例列表的派生响应缓存绑定数据库文件身份、资料修订号和外部复核文件身份；复核文件修改、删除或同步替换后不再复用旧结果。",
-    "旧版模块兼容接口的全库读取移至工作线程，重复查询按资料版本缓存；管理板块类型后的返回路径保持正常，收藏锁定版本继续绕过响应缓存。",
-    "当前界面使用modules-v2；本次优化不把旧兼容接口约9秒当作当前页面速度。已验证真实全库筛选结果一致及隔离非阻塞控制，不代表冷缓存实体第二台电脑5秒验收。",
-    "仅升级程序，不包含私人案例或运行依赖；保留所有案例、历史、标注及自定义封面，不修改独立Copy、homepage或SceneLock。"
+    "原生升级重启改用与双击启动相同的解释器选择：优先使用已校验本机缓存，禁用或不可用时仍使用随包解释器。",
+    "缓存启动被阻止或进程已明确退出且端口空闲时才回退；活进程超时、错误实例和被占用端口不重复启动。实例标记仅在进程身份及目标主库通过核对后保存。",
+    "修复回滚重启异常的维护锁兜底：恢复后的服务也无法启动时保留维护锁，数据库和程序回滚资料继续保留。",
+    "13项启动保护、3条升级/回滚控制流及本机真实隔离空库缓存启动通过；空库约2.91秒不是全库或实体第二台电脑5秒验收。首次安装本更新仍由旧版升级器执行，新路径在安装后的重启及后续升级生效。",
+    "纯程序更新，不含私人数据；保留全部案例、历史、人工标注和封面，不修改独立Copy、homepage和SceneLock。",
+    "本机真实全库缓存重启后，后台约4.45秒、列表可操作约6.22秒，未达到5秒目标；编辑入口可用、无页面脚本错误，冷缓存和实体第二台电脑仍待验收。"
   ],
   "packages": [
     {
       "base_version": "1.10.39",
-      "asset": "design-md-1.10.39-to-1.10.78.zip",
-      "sha256": "5a82f90c9f3708414625f7da0bee7a6cb967a9d7c3e73a36ef8de69aa7299bc2",
-      "bytes": 424690
+      "asset": "design-md-1.10.39-to-1.10.79.zip",
+      "sha256": "0eb1931f375d62caf00a3aaebd371a005a67f5b981f2af51c2fffd328d2dc419",
+      "bytes": 426064
     },
     {
       "base_version": "1.10.66",
-      "asset": "design-md-1.10.66-to-1.10.78.zip",
-      "sha256": "192d882c1d2a67b7460036501e1860ee4d1b4fd1c4bc78e104fe5e68ff9b14b7",
-      "bytes": 268148
+      "asset": "design-md-1.10.66-to-1.10.79.zip",
+      "sha256": "de41745c803dd33facbca25cc05167566b61489ac4d934615d321b92b8588a58",
+      "bytes": 272335
     },
     {
       "base_version": "1.10.67",
-      "asset": "design-md-1.10.67-to-1.10.78.zip",
-      "sha256": "997324f287050687e9c8b06d00d0d1550abf5badde573cc6ac8ecdcd2883a231",
-      "bytes": 256896
+      "asset": "design-md-1.10.67-to-1.10.79.zip",
+      "sha256": "32531bc23b0319754412fafa9ca9f918cebe8862bbdeb022bc2901bdcda2ab86",
+      "bytes": 261082
     },
     {
       "base_version": "1.10.68",
-      "asset": "design-md-1.10.68-to-1.10.78.zip",
-      "sha256": "eafdeb7427e27155ca28ddf417f8779b88807bcdb4bd810e1b9a6e2133940500",
-      "bytes": 160818
+      "asset": "design-md-1.10.68-to-1.10.79.zip",
+      "sha256": "42692ca1e719c080f3235e91e14c72a9b68e4f37d2ee610b27d6cc4f11ee6ba3",
+      "bytes": 165004
     },
     {
       "base_version": "1.10.69",
-      "asset": "design-md-1.10.69-to-1.10.78.zip",
-      "sha256": "04d1529c8c646c2b40cb7c287210f65b59c921bb48aaec4b6f4acb4b053e0264",
-      "bytes": 158687
+      "asset": "design-md-1.10.69-to-1.10.79.zip",
+      "sha256": "bc717aed7f97d218de0c0e81efe13c7b64048ed02e36b89e1bda9e1de28706a1",
+      "bytes": 162875
     },
     {
       "base_version": "1.10.70",
-      "asset": "design-md-1.10.70-to-1.10.78.zip",
-      "sha256": "85184980bae53f074453cf148117cd188970f6f0adc9ac1ac18cbac4aafed8b1",
-      "bytes": 120681
+      "asset": "design-md-1.10.70-to-1.10.79.zip",
+      "sha256": "e2d94f6c749314166dd701db61180bbd4e8e3f1077f9cdb2b1eef31fabdf407e",
+      "bytes": 124869
     },
     {
       "base_version": "1.10.71",
-      "asset": "design-md-1.10.71-to-1.10.78.zip",
-      "sha256": "8eec6f31aea09a1d8d5a96a884ec1eb41cfbf5e6be7326351b2cf11130bc7d93",
-      "bytes": 117869
+      "asset": "design-md-1.10.71-to-1.10.79.zip",
+      "sha256": "9e82c5b4463940e0fc7d81418ddcdec71761ebbe178a27a93d1de8b303d8ce24",
+      "bytes": 122055
     },
     {
       "base_version": "1.10.72",
-      "asset": "design-md-1.10.72-to-1.10.78.zip",
-      "sha256": "e56580bd45b364f5803b1fff9c41f657e5ffcf64ff8964c4a83c71767e241d7b",
-      "bytes": 103025
+      "asset": "design-md-1.10.72-to-1.10.79.zip",
+      "sha256": "6988b3c29fd9a7ef222a10b9544fa3a58c7159f4f7e59d3ab41a6c2a3563c903",
+      "bytes": 107207
     },
     {
       "base_version": "1.10.73",
-      "asset": "design-md-1.10.73-to-1.10.78.zip",
-      "sha256": "8931a5ef1deea6d132851753ef5b3d0f1752f36ca6122c788db5d698b65d3f5d",
-      "bytes": 95406
+      "asset": "design-md-1.10.73-to-1.10.79.zip",
+      "sha256": "f408801d0c49945e0eacce03cd07a5a3dc18b21465e10808dccc6f8a78fceb9f",
+      "bytes": 99587
     },
     {
       "base_version": "1.10.74",
-      "asset": "design-md-1.10.74-to-1.10.78.zip",
-      "sha256": "b148d1be596078a60e0ca6da3c36a4e3a34c8bf510537412934fad47387d63c6",
-      "bytes": 89642
+      "asset": "design-md-1.10.74-to-1.10.79.zip",
+      "sha256": "b58865996c21c691f6be0a6e88a814a16847d91f468e62f1def3acb4a5e8dae3",
+      "bytes": 93827
     },
     {
       "base_version": "1.10.75",
-      "asset": "design-md-1.10.75-to-1.10.78.zip",
-      "sha256": "a81fc8589810a7a7bdf39677fe65817eb3f6c824a766850cf428c1e69051dcb5",
-      "bytes": 61180
+      "asset": "design-md-1.10.75-to-1.10.79.zip",
+      "sha256": "6c5ea4972ae0ac918f6afb1d74342d132d751cd4c2ea391a01aa1abeea93cb0f",
+      "bytes": 65374
     },
     {
       "base_version": "1.10.76",
-      "asset": "design-md-1.10.76-to-1.10.78.zip",
-      "sha256": "d7a7bd7284b6c4ff6340e83d718d4320f34d9ef3288b350c031c5271d5a7ecdb",
-      "bytes": 51786
+      "asset": "design-md-1.10.76-to-1.10.79.zip",
+      "sha256": "70e2d3eae36e0ed075e8972df6e7c53e1b81353f966556ac1637b95a4d2dfded",
+      "bytes": 55977
     },
     {
       "base_version": "1.10.77",
-      "asset": "design-md-1.10.77-to-1.10.78.zip",
-      "sha256": "18525e465dfbe2242091d51700bb0d362c01635dce7107820b1657fce3932363",
-      "bytes": 18857
+      "asset": "design-md-1.10.77-to-1.10.79.zip",
+      "sha256": "b1c36f0fb01782ad26091d47a4d7faeee10849899b87f5d1d964132238ad7618",
+      "bytes": 23052
+    },
+    {
+      "base_version": "1.10.78",
+      "asset": "design-md-1.10.78-to-1.10.79.zip",
+      "sha256": "c46abca95edea5ad68132515693df9fb0269624b43cdeb6a7f45b1b34cb586d1",
+      "bytes": 17367
     }
   ]
 }
